@@ -48,6 +48,7 @@
 
           meta = {
             description = "QtBijou jirai kei Qt 6 style plugin";
+            homepage = "https://github.com/surfaceflinger/QtBijou";
             license = pkgs.lib.licenses.lgpl21Plus;
             platforms = pkgs.lib.platforms.linux;
           };
@@ -76,6 +77,7 @@
 
           meta = {
             description = "QtBijou jirai kei Qt Quick Controls 2 style";
+            homepage = "https://github.com/surfaceflinger/QtBijou";
             license = pkgs.lib.licenses.lgpl3Plus;
             platforms = pkgs.lib.platforms.linux;
           };

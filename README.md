@@ -38,6 +38,8 @@ The flake exposes the Qt 6 style plugin, the Qt Quick Controls 2 style, and
 Home Manager modules:
 
 ```nix
+inputs.qtbijou.url = "github:surfaceflinger/QtBijou";
+
 # in a Home Manager configuration
 imports = [ inputs.qtbijou.homeModules.default ];
 ```
@@ -61,8 +63,8 @@ imports = [ inputs.qtbijou.homeModules.qqc2 ];
 The packages can also be built directly:
 
 ```sh
-nix build .#qtbijou
-nix build .#qtbijou-qqc2
+nix build github:surfaceflinger/QtBijou#qtbijou
+nix build github:surfaceflinger/QtBijou#qtbijou-qqc2
 ```
 
 ## Palette integration
