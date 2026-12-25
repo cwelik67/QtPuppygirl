@@ -29,8 +29,8 @@ Rectangle {
         visible: control.enabled && control.activeFocus
     }
 
-    JiraiGlyph {
-        kind: "sparkle"
+    PuppyGlyph {
+        kind: "paw"
         x: parent.width - width - 3
         y: 3
         width: 5.5

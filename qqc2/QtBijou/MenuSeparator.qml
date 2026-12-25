@@ -30,15 +30,14 @@ T.MenuSeparator {
             color: QtBijou.stitch(control.palette)
         }
 
-        JiraiGlyph {
+        PuppyGlyph {
             anchors.centerIn: parent
             width: 16
             height: 10
-            kind: "bow"
-            withTails: false
+            kind: "bone"
             fillColor: QtBijou.rose(control.palette)
             accentColor: QtBijou.pearl(control.palette)
-            knotColor: QtBijou.pearl(control.palette)
+            knotColor: QtBijou.bell(control.palette)
             strokeColor: QtBijou.roseDeep(control.palette)
         }
 

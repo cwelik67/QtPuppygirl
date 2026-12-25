@@ -81,9 +81,9 @@ T.ProgressBar {
                 }
             }
 
-            // Plump pearl heart charm riding at the leading tip
-            JiraiGlyph {
-                kind: "heart"
+            // Pearl bone charm riding at the leading tip
+            PuppyGlyph {
+                kind: "bone"
                 x: parent.width - width - 4
                 y: (parent.height - height) * 0.5
                 width: Math.min(9.5, parent.height * 0.52)
@@ -94,7 +94,7 @@ T.ProgressBar {
                 visible: control.enabled && !control.indeterminate && parent.width >= 22
             }
 
-            // Gently gliding hearts & sparkles along indeterminate ribbon
+            // Gently gliding paws & bones along the indeterminate bar
             Row {
                 anchors.centerIn: parent
                 spacing: 22
@@ -102,9 +102,9 @@ T.ProgressBar {
                 opacity: 0.72
                 Repeater {
                     model: Math.max(1, Math.floor(fillBar.width / 32))
-                    delegate: JiraiGlyph {
+                    delegate: PuppyGlyph {
                         required property int index
-                        kind: index % 2 === 0 ? "heart" : "sparkle"
+                        kind: index % 2 === 0 ? "paw" : "bone"
                         width: 7
                         height: 7
                         fillColor: QtBijou.pearl(control.palette)

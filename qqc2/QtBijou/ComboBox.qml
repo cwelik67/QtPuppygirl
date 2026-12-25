@@ -34,7 +34,7 @@ T.ComboBox {
         hoverEnabled: control.hoverEnabled
     }
 
-    indicator: JiraiGlyph {
+    indicator: PuppyGlyph {
         x: control.mirrored ? control.padding + 4 : control.width - width - control.padding - 4
         y: control.topPadding + (control.availableHeight - height) / 2
         width: 11

@@ -71,9 +71,9 @@ T.TabButton {
             visible: control.checked
         }
 
-        // Miniature heart brooch flanked by tiny pearl dots
-        JiraiGlyph {
-            kind: "heart"
+        // Miniature paw brooch flanked by tiny pearl dots
+        PuppyGlyph {
+            kind: "paw"
             anchors.horizontalCenter: parent.horizontalCenter
             y: parent.isFooter ? parent.height - height - 2 : 2
             width: 7

@@ -133,17 +133,16 @@ T.Dial {
                 ctx.stroke();
             }
         }
-        // Miniature pocket-watch ribbon bow crown at 12 o'clock
-        JiraiGlyph {
-            kind: "bow"
-            withTails: false
+        // Floppy puppy ears perched at 12 o'clock
+        PuppyGlyph {
+            kind: "ears"
             anchors.horizontalCenter: parent.horizontalCenter
             y: 1
-            width: 15
-            height: 9
+            width: 23
+            height: 14
             fillColor: dialFace.roseCol
             accentColor: dialFace.pearlCol
-            knotColor: dialFace.pearlCol
+            knotColor: QtBijou.bell(control.palette)
             strokeColor: QtBijou.roseDeep(control.palette)
             visible: parent.width >= 44
         }

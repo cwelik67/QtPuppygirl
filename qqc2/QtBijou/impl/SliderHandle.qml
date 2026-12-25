@@ -13,30 +13,27 @@ Item {
     property bool vertical
     property bool visualFocus
 
-    implicitWidth: vertical ? 20 : 24
-    implicitHeight: vertical ? 24 : 20
+    implicitWidth: vertical ? 26 : 30
+    implicitHeight: vertical ? 30 : 26
 
     scale: pressed ? 1.12 : hovered ? 1.06 : 1.0
     Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutBack } }
 
-    JiraiGlyph {
+    PuppyGlyph {
         anchors.fill: parent
-        kind: "bow"
+        kind: "collar"
         vertical: handle.vertical
-        withTails: true
         fillColor: !handle.enabled ? QtBijou.disabledButtonColor(handle.palette)
                  : handle.pressed ? QtBijou.roseDeep(handle.palette)
                  : (handle.hovered || handle.visualFocus) ? Qt.lighter(QtBijou.rose(handle.palette), 1.06)
                  : QtBijou.mergedColors(QtBijou.rose(handle.palette), handle.palette.button, 64)
         accentColor: QtBijou.pearl(handle.palette)
-        knotColor: (handle.pressed || handle.hovered || handle.visualFocus)
-                   ? QtBijou.pearl(handle.palette)
-                   : QtBijou.rose(handle.palette)
+        knotColor: QtBijou.bell(handle.palette)
         strokeColor: handle.enabled ? QtBijou.roseDeep(handle.palette)
                                     : QtBijou.disabledOutline(handle.palette)
     }
 
-    // Floating heart-charm value bubble while dragging
+    // Floating paw value bubble while dragging
     Rectangle {
         id: bubble
         visible: handle.pressed && handle.parent && handle.parent.position !== undefined
@@ -53,7 +50,7 @@ Item {
             id: bubbleLabel
             anchors.centerIn: parent
             text: handle.parent && handle.parent.position !== undefined
-                  ? ("♥ " + Math.round(handle.parent.position * 100) + "%")
+                  ? ("🐾 " + Math.round(handle.parent.position * 100) + "%")
                   : ""
             font.pixelSize: 10
             color: handle.palette.toolTipText

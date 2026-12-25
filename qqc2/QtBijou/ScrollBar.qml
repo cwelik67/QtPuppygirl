@@ -37,12 +37,12 @@ T.ScrollBar {
                       : QtBijou.outline(control.palette)
         Behavior on border.color { ColorAnimation { duration: 120 } }
 
-        // Heart-centered corset grip (◇ ♥ ◇)
+        // Paw-centered collar grip
         readonly property bool isHoriz: control.orientation === Qt.Horizontal
         readonly property real extent: isHoriz ? width : height
 
-        JiraiGlyph {
-            kind: "heart"
+        PuppyGlyph {
+            kind: "paw"
             anchors.centerIn: parent
             width: 6.5
             height: 6
@@ -53,7 +53,7 @@ T.ScrollBar {
             visible: thumb.extent >= 18
         }
 
-        JiraiGlyph {
+        PuppyGlyph {
             kind: "diamond"
             width: 4
             height: 4
@@ -63,7 +63,7 @@ T.ScrollBar {
             visible: thumb.extent >= 30
         }
 
-        JiraiGlyph {
+        PuppyGlyph {
             kind: "diamond"
             width: 4
             height: 4

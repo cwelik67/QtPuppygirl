@@ -47,7 +47,7 @@ T.RoundButton {
         Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
 
         // Scalloped lace rosette silhouette for RoundButton
-        JiraiGlyph {
+        PuppyGlyph {
             anchors.fill: parent
             kind: "rosette"
             petals: 12

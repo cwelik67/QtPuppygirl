@@ -966,7 +966,10 @@ Q_NEVER_INLINE QPainterPath makeScallopCircle(const QPointF& center, qreal r,
   return path;
 }
 
-// Gothic pocket-watch / rose cameo dial with 12 o'clock ribbon bow crown.
+void drawDogEars(QPainter* p, const QRectF& rect, const QColor& fill,
+                 const QColor& inner, const QColor& outline);
+
+// Puppy dial with floppy ears perched at 12 o'clock.
 Q_NEVER_INLINE void drawDial(const QStyleOptionSlider* option,
                              QPainter* painter) {
   namespace Dc = QtBijou::DeriveColors;
@@ -1067,36 +1070,17 @@ Q_NEVER_INLINE void drawDial(const QStyleOptionSlider* option,
                      qRound(totalSpan * norm * 16.0));
   }
 
-  // Miniature pocket-watch ribbon bow crown perched at 12 o'clock
+  // Floppy puppy ears perched at 12 o'clock
   if (r >= 18.0) {
-    const qreal bowW = qBound(12.0, r * 0.42, 16.0);
-    const qreal bowH = bowW * 0.56;
-    const qreal topY = center.y() - bezelR - bowH * 0.42;
-    QPainterPath crownLoops;
-    const qreal bx = center.x();
-    const qreal by = topY;
-    const qreal sx = bowW * 0.5;
-    const qreal sy = bowH * 0.5;
-    crownLoops.moveTo(bx - sx * 0.1, by - sy * 0.1);
-    crownLoops.cubicTo(bx - sx * 0.5, by - sy * 1.0, bx - sx, by - sy * 0.7,
-                       bx - sx, by + sy * 0.1);
-    crownLoops.cubicTo(bx - sx * 0.9, by + sy * 0.8, bx - sx * 0.4,
-                       by + sy * 0.65, bx - sx * 0.1, by + sy * 0.15);
-    crownLoops.closeSubpath();
-    crownLoops.moveTo(bx + sx * 0.1, by - sy * 0.1);
-    crownLoops.cubicTo(bx + sx * 0.5, by - sy * 1.0, bx + sx, by - sy * 0.7,
-                       bx + sx, by + sy * 0.1);
-    crownLoops.cubicTo(bx + sx * 0.9, by + sy * 0.8, bx + sx * 0.4,
-                       by + sy * 0.65, bx + sx * 0.1, by + sy * 0.15);
-    crownLoops.closeSubpath();
-    painter->setBrush(accent);
-    painter->setPen(QPen(deepRose, 0.85));
-    painter->drawPath(crownLoops);
-    painter->setBrush(pearl);
-    painter->drawEllipse(QPointF(bx, by), sx * 0.22, sy * 0.36);
+    const qreal earsW = qBound(18.0, r * 0.72, 28.0);
+    const qreal earsH = earsW * 0.58;
+    drawDogEars(painter,
+                QRectF(center.x() - earsW * 0.5,
+                       center.y() - bezelR - earsH * 0.72, earsW, earsH),
+                accent, pearl, deepRose);
   }
 
-  // Slender gothic pointer needle + heart-jewel tip + pearl center hub
+  // Pointer needle with a round bell tip and pearl center hub
   QPointF dp = calcRadialPos(option, qreal(0.72));
   dp.ry() += 1.5;
   painter->setPen(QPen(accent, qBound(1.5, r * 0.065, 2.3), Qt::SolidLine,
@@ -1184,43 +1168,182 @@ Q_NEVER_INLINE void drawArrow(QPainter* p, QRect rect,
   p->drawPath(path);
 }
 
-Q_NEVER_INLINE void drawHeart(QPainter* p, const QRectF& rect,
-                              const QColor& fill,
-                              const QColor& stroke = QColor(),
-                              const QColor& shine = QColor()) {
+// Puppygirl motifs, all drawn procedurally with QPainter (no image assets).
+
+// Paw print: one big pad and four toe beans.
+Q_NEVER_INLINE void drawPaw(QPainter* p, const QRectF& rect,
+                            const QColor& fill,
+                            const QColor& stroke = QColor(),
+                            const QColor& shine = QColor()) {
   if (rect.width() < 2.0 || rect.height() < 2.0)
     return;
-  const qreal x = rect.x();
-  const qreal y = rect.y();
-  const qreal w = rect.width();
-  const qreal h = rect.height();
-  QPainterPath path;
-  path.moveTo(x + w * 0.50, y + h * 0.28);
-  path.cubicTo(x + w * 0.44, y + h * 0.04, x + w * 0.04, y + h * 0.06,
-               x + w * 0.04, y + h * 0.36);
-  path.cubicTo(x + w * 0.04, y + h * 0.64, x + w * 0.34, y + h * 0.82,
-               x + w * 0.50, y + h * 0.96);
-  path.cubicTo(x + w * 0.66, y + h * 0.82, x + w * 0.96, y + h * 0.64,
-               x + w * 0.96, y + h * 0.36);
-  path.cubicTo(x + w * 0.96, y + h * 0.06, x + w * 0.56, y + h * 0.04,
-               x + w * 0.50, y + h * 0.28);
-  path.closeSubpath();
-
+  const qreal dim = qMin(rect.width(), rect.height());
+  const qreal x = rect.center().x() - dim * 0.5;
+  const qreal y = rect.center().y() - dim * 0.5;
   PSave save(p);
   p->setRenderHint(QPainter::Antialiasing, true);
   p->setBrush(fill);
   if (stroke.isValid()) {
-    p->setPen(QPen(stroke, qBound(0.65, w * 0.07, 1.1), Qt::SolidLine,
+    p->setPen(QPen(stroke, qBound(0.55, dim * 0.045, 1.0), Qt::SolidLine,
                    Qt::RoundCap, Qt::RoundJoin));
   } else {
     p->setPen(Qt::NoPen);
   }
-  p->drawPath(path);
-
-  if (shine.isValid() && w >= 6.5) {
+  const struct {
+    qreal cx, cy, rx, ry, rot;
+  } toes[4] = {{0.16, 0.38, 0.11, 0.16, -26.0},
+               {0.38, 0.20, 0.12, 0.17, -9.0},
+               {0.62, 0.20, 0.12, 0.17, 9.0},
+               {0.84, 0.38, 0.11, 0.16, 26.0}};
+  for (const auto& toe : toes) {
+    p->save();
+    p->translate(x + dim * toe.cx, y + dim * toe.cy);
+    p->rotate(toe.rot);
+    p->drawEllipse(QPointF(0, 0), dim * toe.rx, dim * toe.ry);
+    p->restore();
+  }
+  p->drawEllipse(QPointF(x + dim * 0.50, y + dim * 0.68), dim * 0.30,
+                 dim * 0.24);
+  if (shine.isValid() && dim >= 9.0) {
     p->setPen(Qt::NoPen);
     p->setBrush(shine);
-    p->drawEllipse(QRectF(x + w * 0.19, y + h * 0.23, w * 0.18, h * 0.15));
+    p->save();
+    p->translate(x + dim * 0.39, y + dim * 0.60);
+    p->rotate(-20.0);
+    p->drawEllipse(QPointF(0, 0), dim * 0.085, dim * 0.055);
+    p->restore();
+  }
+}
+
+// Dog bone, slightly tilted.
+Q_NEVER_INLINE void drawBone(QPainter* p, const QRectF& rect,
+                             const QColor& fill,
+                             const QColor& stroke = QColor(),
+                             const QColor& shine = QColor()) {
+  if (rect.width() < 5.0 || rect.height() < 3.0)
+    return;
+  const qreal len = qMin(rect.width(), rect.height() * 2.2) * 0.86;
+  const qreal thick = qMin(rect.height(), rect.width() * 0.5) * 0.34;
+  const qreal knob = thick * 0.62;
+  PSave save(p);
+  p->setRenderHint(QPainter::Antialiasing, true);
+  p->translate(rect.center());
+  p->rotate(-16.0);
+  p->setBrush(fill);
+  p->setPen(Qt::NoPen);
+  p->drawRoundedRect(QRectF(-len * 0.5, -thick * 0.5, len, thick),
+                     thick * 0.5, thick * 0.5);
+  const QPointF knobs[4] = {{-len * 0.5, -thick * 0.42},
+                            {-len * 0.5, thick * 0.42},
+                            {len * 0.5, -thick * 0.42},
+                            {len * 0.5, thick * 0.42}};
+  for (const QPointF& k : knobs)
+    p->drawEllipse(k, knob, knob);
+  if (stroke.isValid()) {
+    p->setBrush(Qt::NoBrush);
+    p->setPen(QPen(stroke, qMax(0.55, thick * 0.14)));
+    for (const QPointF& k : knobs)
+      p->drawEllipse(k, knob, knob);
+  }
+  if (shine.isValid() && len >= 12.0) {
+    p->setPen(Qt::NoPen);
+    p->setBrush(shine);
+    p->drawEllipse(QPointF(-len * 0.18, -thick * 0.16), len * 0.16,
+                   thick * 0.14);
+  }
+}
+
+// Collar band with studs and a bell, used as the slider handle.
+Q_NEVER_INLINE void drawCollar(QPainter* p, const QRectF& rect,
+                               bool horizontal, const QColor& bandFill,
+                               const QColor& bandHi, const QColor& bellFill,
+                               const QColor& outline) {
+  if (rect.width() < 6.0 || rect.height() < 5.0)
+    return;
+  p->save();
+  p->setRenderHint(QPainter::Antialiasing, true);
+  p->translate(rect.center());
+  if (!horizontal)
+    p->rotate(90.0);
+  const qreal bw = (horizontal ? rect.width() : rect.height()) * 0.96;
+  const qreal bh = (horizontal ? rect.height() : rect.width()) * 0.42;
+  QLinearGradient bandGrad(0.0, -bh * 0.5, 0.0, bh * 0.5);
+  bandGrad.setColorAt(0.0, bandHi);
+  bandGrad.setColorAt(0.45, bandFill);
+  bandGrad.setColorAt(1.0, DeriveColors::adjustLightness(bandFill, -0.07));
+  p->setBrush(bandGrad);
+  p->setPen(QPen(outline, qMax(0.7, bh * 0.09), Qt::SolidLine, Qt::RoundCap,
+                 Qt::RoundJoin));
+  p->drawRoundedRect(QRectF(-bw * 0.5, -bh * 0.5, bw, bh), bh * 0.5,
+                     bh * 0.5);
+  p->setPen(Qt::NoPen);
+  p->setBrush(bandHi);
+  const qreal studs[4] = {-0.36, -0.18, 0.18, 0.36};
+  for (qreal sx : studs)
+    p->drawEllipse(QPointF(bw * sx, 0.0), qMax(0.8, bh * 0.11),
+                   qMax(0.8, bh * 0.11));
+  // Bell hanging from the middle of the band.
+  const qreal bellR = qMax(2.2, bh * 0.34);
+  const QPointF bellC(0.0, bh * 0.5 + bellR * 0.55);
+  p->setBrush(bellFill);
+  p->setPen(QPen(outline, qMax(0.7, bh * 0.09)));
+  p->drawEllipse(bellC, bellR, bellR);
+  p->setPen(QPen(outline, qMax(0.7, bellR * 0.22), Qt::SolidLine,
+                 Qt::RoundCap));
+  p->drawLine(QPointF(-bellR * 0.55, bellC.y() + bellR * 0.40),
+              QPointF(bellR * 0.55, bellC.y() + bellR * 0.40));
+  p->setPen(Qt::NoPen);
+  p->setBrush(outline);
+  p->drawEllipse(QPointF(0.0, bellC.y() + bellR * 0.60),
+                 qMax(0.6, bellR * 0.18), qMax(0.6, bellR * 0.18));
+  p->restore();
+}
+
+// Floppy puppy ears on a headband, perched on top of a control.
+Q_NEVER_INLINE void drawDogEars(QPainter* p, const QRectF& rect,
+                                const QColor& fill, const QColor& inner,
+                                const QColor& outline) {
+  if (rect.width() < 10.0 || rect.height() < 6.0)
+    return;
+  const qreal w = rect.width();
+  const qreal h = rect.height();
+  const qreal cx = rect.center().x();
+  const qreal bandY = rect.top() + h * 0.34;
+  PSave save(p);
+  p->setRenderHint(QPainter::Antialiasing, true);
+  p->setBrush(Qt::NoBrush);
+  p->setPen(QPen(fill, qMax(1.4, h * 0.16), Qt::SolidLine, Qt::RoundCap));
+  p->drawArc(QRectF(cx - w * 0.34, bandY - h * 0.30, w * 0.68, h * 0.60),
+             20 * 16, 140 * 16);
+  for (int side = -1; side <= 1; side += 2) {
+    const qreal ex = cx + side * w * 0.34;
+    QPainterPath ear;
+    ear.moveTo(ex, bandY - h * 0.10);
+    ear.cubicTo(ex + side * w * 0.20, bandY - h * 0.16,
+                ex + side * w * 0.24, bandY + h * 0.34,
+                ex + side * w * 0.10, bandY + h * 0.58);
+    ear.cubicTo(ex + side * w * 0.02, bandY + h * 0.70,
+                ex - side * w * 0.10, bandY + h * 0.62,
+                ex - side * w * 0.11, bandY + h * 0.34);
+    ear.cubicTo(ex - side * w * 0.12, bandY + h * 0.08,
+                ex - side * w * 0.06, bandY - h * 0.04, ex, bandY - h * 0.10);
+    ear.closeSubpath();
+    p->setBrush(fill);
+    p->setPen(QPen(outline, qMax(0.7, h * 0.07), Qt::SolidLine, Qt::RoundCap,
+                   Qt::RoundJoin));
+    p->drawPath(ear);
+    QPainterPath innerEar;
+    innerEar.moveTo(ex + side * w * 0.02, bandY + h * 0.02);
+    innerEar.cubicTo(ex + side * w * 0.13, bandY + h * 0.04,
+                     ex + side * w * 0.14, bandY + h * 0.34,
+                     ex + side * w * 0.06, bandY + h * 0.50);
+    innerEar.cubicTo(ex - side * w * 0.02, bandY + h * 0.42,
+                     ex - side * w * 0.04, bandY + h * 0.14,
+                     ex + side * w * 0.02, bandY + h * 0.02);
+    innerEar.closeSubpath();
+    p->setBrush(inner);
+    p->setPen(Qt::NoPen);
+    p->drawPath(innerEar);
   }
 }
 
@@ -1261,87 +1384,6 @@ Q_NEVER_INLINE void drawDiamond(QPainter* p, const QPointF& center,
   p->setPen(Qt::NoPen);
   p->setBrush(fill);
   p->drawConvexPolygon(pts, 4);
-}
-
-Q_NEVER_INLINE void drawRibbonBow(QPainter* p, const QRectF& rect,
-                                  bool horizontal, const QColor& ribbonFill,
-                                  const QColor& ribbonHi,
-                                  const QColor& knotFill,
-                                  const QColor& outline,
-                                  bool withTails = true) {
-  if (rect.width() < 6.0 || rect.height() < 5.0)
-    return;
-  p->save();
-  p->setRenderHint(QPainter::Antialiasing, true);
-  p->translate(rect.center());
-  if (!horizontal)
-    p->rotate(90.0);
-  const qreal sx = (horizontal ? rect.width() : rect.height()) * 0.48;
-  const qreal sy = (horizontal ? rect.height() : rect.width()) * 0.46;
-
-  auto pt = [&](qreal nx, qreal ny) { return QPointF(nx * sx, ny * sy); };
-  QPen outPen(outline, 0.9, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
-
-  if (withTails) {
-    QPainterPath tails;
-    // Left notched tail
-    tails.moveTo(pt(-0.14, 0.14));
-    tails.quadTo(pt(-0.42, 0.56), pt(-0.66, 0.94));
-    tails.lineTo(pt(-0.36, 0.80));
-    tails.lineTo(pt(-0.22, 0.98));
-    tails.quadTo(pt(-0.08, 0.52), pt(-0.02, 0.18));
-    tails.closeSubpath();
-    // Right notched tail
-    tails.moveTo(pt(0.14, 0.14));
-    tails.quadTo(pt(0.42, 0.56), pt(0.66, 0.94));
-    tails.lineTo(pt(0.36, 0.80));
-    tails.lineTo(pt(0.22, 0.98));
-    tails.quadTo(pt(0.08, 0.52), pt(0.02, 0.18));
-    tails.closeSubpath();
-    p->setPen(outPen);
-    p->setBrush(DeriveColors::adjustLightness(ribbonFill, -0.06));
-    p->drawPath(tails);
-  }
-
-  // Left and right plump satin loops
-  QPainterPath loops;
-  loops.moveTo(pt(-0.10, -0.12));
-  loops.cubicTo(pt(-0.46, -0.96), pt(-1.02, -0.78), pt(-0.98, 0.02));
-  loops.cubicTo(pt(-0.96, 0.72), pt(-0.44, 0.66), pt(-0.10, 0.16));
-  loops.closeSubpath();
-
-  loops.moveTo(pt(0.10, -0.12));
-  loops.cubicTo(pt(0.46, -0.96), pt(1.02, -0.78), pt(0.98, 0.02));
-  loops.cubicTo(pt(0.96, 0.72), pt(0.44, 0.66), pt(0.10, 0.16));
-  loops.closeSubpath();
-
-  QLinearGradient loopGrad(0.0, -sy * 0.85, 0.0, sy * 0.75);
-  loopGrad.setColorAt(0.0, ribbonHi);
-  loopGrad.setColorAt(0.55, ribbonFill);
-  loopGrad.setColorAt(1.0, DeriveColors::adjustLightness(ribbonFill, -0.07));
-  p->setPen(outPen);
-  p->setBrush(loopGrad);
-  p->drawPath(loops);
-
-  // Inner pleat lines for satin crease depth
-  p->setPen(QPen(outline, 0.75, Qt::SolidLine, Qt::RoundCap));
-  p->drawLine(pt(-0.18, 0.02), pt(-0.56, -0.04));
-  p->drawLine(pt(0.18, 0.02), pt(0.56, -0.04));
-
-  // Center cameo knot: mini heart gem on slider-sized bows, pearl knot on tiny ones
-  if (sx >= 7.5 && sy >= 6.0) {
-    QRectF hr(-sx * 0.30, -sy * 0.34, sx * 0.60, sy * 0.68);
-    drawHeart(p, hr, knotFill, outline, ribbonHi);
-  } else {
-    QRectF knotRect(-sx * 0.22, -sy * 0.34, sx * 0.44, sy * 0.68);
-    p->setPen(outPen);
-    p->setBrush(knotFill);
-    p->drawRoundedRect(knotRect, sx * 0.16, sx * 0.16);
-    p->setPen(Qt::NoPen);
-    p->setBrush(ribbonHi);
-    p->drawEllipse(QRectF(-sx * 0.09, -sy * 0.20, sx * 0.16, sy * 0.16));
-  }
-  p->restore();
 }
 
 Q_NEVER_INLINE void drawScallopLace(QPainter* p, const QRect& rect,
@@ -1425,7 +1467,7 @@ Q_NEVER_INLINE void drawCorsetDiamonds(QPainter* p, const QRect& rect,
     return;
   const QPointF c = QRectF(rect).center();
   const qreal gap = 7.5;
-  drawHeart(p, QRectF(c.x() - 3.0, c.y() - 2.8, 6.0, 5.6), centerColor);
+  drawPaw(p, QRectF(c.x() - 3.4, c.y() - 3.4, 6.8, 6.8), centerColor);
   if (extent >= 28) {
     if (horizontal) {
       drawDiamond(p, c + QPointF(-gap, 0.0), 1.7, 1.7, outerColor);
@@ -1473,7 +1515,7 @@ Q_NEVER_INLINE void drawArrow(QPainter* painter, QRect rect, Qt::ArrowType type,
       swatch.brush(allowEnabled ? S_indicator_current : S_indicator_disabled));
 }
 
-// Plump gothic heart check mark.
+// Paw print check mark.
 Q_NEVER_INLINE void drawCheck(QPainter* painter, QPen& scratchPen,
                               const QRectF& r, const PhSwatch& swatch,
                               Swatchy color) {
@@ -1485,7 +1527,7 @@ Q_NEVER_INLINE void drawCheck(QPainter* painter, QPen& scratchPen,
   QRectF hr(r.center().x() - dim * 0.5, r.center().y() - dim * 0.5, dim, dim);
   const QColor fill = swatch.color(color);
   const QColor shine = swatch.color(S_pearl);
-  drawHeart(painter, hr, fill, QColor(), shine);
+  drawPaw(painter, hr, fill, QColor(), shine);
 }
 
 // Ribbon-diamond bar for partially checked indicators.
@@ -1867,11 +1909,10 @@ void QtBijouStyle::drawPrimitive(PrimitiveElement elem,
       Ph::drawStitchedInset(painter, inner, qMax(2.0, Ph::GroupBox_Rounding - 2.5),
                             swatch.color(S_stitch), true, swatch.color(S_rose));
       if (frame.width() >= 90 && frame.height() >= 36) {
-        Ph::drawRibbonBow(painter,
-                          QRectF(frame.right() - 23.0, frame.top() - 4.0, 17.0, 11.0),
-                          true, swatch.color(S_rose), swatch.color(S_pearl),
-                          swatch.color(S_pearl), swatch.color(S_rose_deep),
-                          false);
+        Ph::drawDogEars(painter,
+                        QRectF(frame.right() - 27.0, frame.top() - 5.0, 22.0, 13.0),
+                        swatch.color(S_rose), swatch.color(S_pearl),
+                        swatch.color(S_rose_deep));
       }
     }
     break;
@@ -2233,7 +2274,7 @@ void QtBijouStyle::drawPrimitive(PrimitiveElement elem,
       Ph::drawHyphen(painter, d->checkBox_pen_scratch, inner, swatch, fgColor);
     } else if (isChecked) {
       QRectF inner = QRectF(r).adjusted(2.4, 2.5, -2.4, -2.1);
-      Ph::drawHeart(painter, inner, swatch.color(fgColor),
+      Ph::drawPaw(painter, inner, swatch.color(fgColor),
                     isEnabled ? swatch.color(S_rose_deep) : QColor(),
                     isEnabled ? swatch.color(S_pearl) : QColor());
       if (!isFlat && isEnabled && r.width() >= 14) {
@@ -2483,8 +2524,8 @@ void QtBijouStyle::drawPrimitive(PrimitiveElement elem,
                         swatch.color(S_rose));
       }
     } else if (isOn && isEnabled && r.width() >= 30 && r.height() >= 18) {
-      // Cute corner heart charm pin on toggled buttons
-      Ph::drawHeart(painter, QRectF(rf.right() - 9.5, rf.top() + 3.0, 6.0, 5.5),
+      // Cute corner paw charm pin on toggled buttons
+      Ph::drawPaw(painter, QRectF(rf.right() - 10.0, rf.top() + 2.5, 7.0, 7.0),
                     swatch.color(S_rose), swatch.color(S_rose_deep),
                     swatch.color(S_pearl));
     }
@@ -3079,16 +3120,18 @@ void QtBijouStyle::drawControl(ControlElement element,
       Ph::drawDiagonalStripes(painter, rf.adjusted(0.5, 0.5, -0.5, -0.5),
                               qMax(1.0, rounding - 0.5), stripeColor);
 
-      // Scalloped pearl lace trim + plump heart charm at the leading tip
+      // Scalloped trim + pearl bone charm at the leading tip
       if (!isIndeterminate && rf.width() >= 22.0 && rf.height() >= 12.0) {
         const bool rtl = bar->direction == Qt::RightToLeft;
         const bool inv = bar->invertedAppearance;
         const bool tipOnLeft = (rtl != inv);
         const qreal tipX = tipOnLeft ? (rf.left() + 8.0) : (rf.right() - 8.0);
         const qreal hd = qMin(8.5, rf.height() * 0.46);
-        Ph::drawHeart(painter,
-                      QRectF(tipX - hd * 0.5, rf.center().y() - hd * 0.48, hd, hd),
-                      swatch.color(S_pearl), swatch.color(S_rose_deep));
+        Ph::drawBone(painter,
+                     QRectF(tipX - hd * 0.85, rf.center().y() - hd * 0.5,
+                            hd * 1.7, hd),
+                     swatch.color(S_pearl), swatch.color(S_rose_deep),
+                     swatch.color(S_rose_soft));
       }
     }
     break;
@@ -3207,10 +3250,9 @@ void QtBijouStyle::drawControl(ControlElement element,
       if (r.width() >= 38) {
         painter->drawLine(QPointF(r.left() + 8, cy), QPointF(cx - 10, cy));
         painter->drawLine(QPointF(cx + 10, cy), QPointF(r.right() - 8, cy));
-        Ph::drawRibbonBow(painter, QRectF(cx - 7.5, cy - 4.5, 15.0, 9.0), true,
-                          swatch.color(S_rose), swatch.color(S_pearl),
-                          swatch.color(S_pearl), swatch.color(S_rose_deep),
-                          false);
+        Ph::drawBone(painter, QRectF(cx - 8.0, cy - 4.5, 16.0, 9.0),
+                     swatch.color(S_rose), swatch.color(S_rose_deep),
+                     swatch.color(S_pearl));
       } else {
         painter->drawLine(QPointF(r.left() + 4, cy), QPointF(r.right() - 4, cy));
       }
@@ -3580,9 +3622,9 @@ void QtBijouStyle::drawControl(ControlElement element,
       if (outerEdge == Qt::TopEdge && option->rect.width() >= 28) {
         const qreal cx = QRectF(highlightRect).center().x();
         const qreal cy = highlightRect.bottom() + 1.2;
-        Ph::drawHeart(painter, QRectF(cx - 3.2, cy - 2.5, 6.4, 5.6),
-                      swatch.color(S_rose), swatch.color(S_rose_deep),
-                      swatch.color(S_pearl));
+        Ph::drawPaw(painter, QRectF(cx - 3.6, cy - 3.6, 7.2, 7.2),
+                    swatch.color(S_rose), swatch.color(S_rose_deep),
+                    swatch.color(S_pearl));
         if (option->rect.width() >= 48) {
           painter->setRenderHint(QPainter::Antialiasing, true);
           painter->setPen(Qt::NoPen);
@@ -4529,7 +4571,7 @@ void QtBijouStyle::drawComplexControl(ComplexControl control,
         v = nextInterval;
       }
     }
-    // Draw sculpted satin ribbon bow handle
+    // Draw collar handle with studs and a bell
     if ((option->subControls & SC_SliderHandle)) {
       bool isPressed = option->state & QStyle::State_Sunken &&
                        option->activeSubControls & SC_SliderHandle;
@@ -4537,17 +4579,16 @@ void QtBijouStyle::drawComplexControl(ComplexControl control,
                      (option->state & State_Enabled);
       bool hasFocus = (option->state & State_HasFocus) &&
                       (option->state & State_KeyboardFocusChange);
-      const QColor bowFill = isPressed ? swatch.color(S_rose_deep)
+      const QColor collarFill = isPressed ? swatch.color(S_rose_deep)
                            : (isHover || hasFocus)
                                ? Ph::DeriveColors::adjustLightness(swatch.color(S_rose), 0.04)
                                : Ph::Grad(swatch.color(S_button), swatch.color(S_rose)).sample(0.62);
-      const QColor bowHi = swatch.color(S_pearl);
-      const QColor knotFill = (isPressed || isHover || hasFocus)
-                                  ? swatch.color(S_pearl)
-                                  : swatch.color(S_rose);
-      const QColor bowOut = swatch.color(S_rose_deep);
-      Ph::drawRibbonBow(painter, QRectF(handle), horizontal, bowFill, bowHi,
-                        knotFill, bowOut, true);
+      const QColor collarHi = swatch.color(S_pearl);
+      const QColor collarOut = swatch.color(S_rose_deep);
+      const QColor bellFill =
+          Ph::Grad(QColor(246, 196, 83), swatch.color(S_rose)).sample(0.82);
+      Ph::drawCollar(painter, QRectF(handle), horizontal, collarFill, collarHi,
+                     bellFill, collarOut);
     }
     break;
   }

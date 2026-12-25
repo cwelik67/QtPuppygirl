@@ -1,5 +1,5 @@
 {
-  description = "QtBijou: jirai kei Qt 6 style for QtWidgets and Qt Quick Controls";
+  description = "QtBijou: puppygirl Qt 6 style for QtWidgets and Qt Quick Controls";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -47,7 +47,7 @@
           '';
 
           meta = {
-            description = "QtBijou jirai kei Qt 6 style plugin";
+            description = "QtBijou puppygirl Qt 6 style plugin";
             license = pkgs.lib.licenses.lgpl21Plus;
             platforms = pkgs.lib.platforms.linux;
           };
@@ -75,7 +75,7 @@
           '';
 
           meta = {
-            description = "QtBijou jirai kei Qt Quick Controls 2 style";
+            description = "QtBijou puppygirl Qt Quick Controls 2 style";
             license = pkgs.lib.licenses.lgpl3Plus;
             platforms = pkgs.lib.platforms.linux;
           };

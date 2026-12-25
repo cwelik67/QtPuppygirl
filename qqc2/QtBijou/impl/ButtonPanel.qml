@@ -66,7 +66,7 @@ Rectangle {
         visible: control.enabled && panel.isEmphasized && parent.width >= 28 && parent.height >= 18
     }
 
-    JiraiGlyph {
+    PuppyGlyph {
         kind: "sparkle"
         x: 5
         y: (parent.height - height) / 2
@@ -77,7 +77,7 @@ Rectangle {
         visible: control.enabled && panel.highlighted && parent.width >= 58
     }
 
-    JiraiGlyph {
+    PuppyGlyph {
         kind: "sparkle"
         x: parent.width - width - 5
         y: (parent.height - height) / 2
@@ -88,9 +88,9 @@ Rectangle {
         visible: control.enabled && panel.highlighted && parent.width >= 58
     }
 
-    // Cute corner heart charm pin on toggled buttons
-    JiraiGlyph {
-        kind: "heart"
+    // Cute corner paw charm pin on toggled buttons
+    PuppyGlyph {
+        kind: "paw"
         x: parent.width - width - 3.5
         y: 3
         width: 6

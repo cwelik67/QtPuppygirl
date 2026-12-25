@@ -41,10 +41,10 @@ T.BusyIndicator {
             }
         }
 
-        // Gently pulsing heartbeat center charm
-        JiraiGlyph {
-            id: centerHeart
-            kind: "heart"
+        // Gently pulsing paw print center charm
+        PuppyGlyph {
+            id: centerPaw
+            kind: "paw"
             anchors.centerIn: parent
             width: 10
             height: 10
@@ -60,7 +60,7 @@ T.BusyIndicator {
             }
         }
 
-        // Orbiting constellation of alternating hearts and 4-point sparkles
+        // Orbiting paw prints and bones
         Item {
             id: orbit
             anchors.fill: parent
@@ -77,20 +77,20 @@ T.BusyIndicator {
             Repeater {
                 model: 8
 
-                delegate: JiraiGlyph {
+                delegate: PuppyGlyph {
                     required property int index
 
                     readonly property real orbAngle: (index / 8) * Math.PI * 2 - Math.PI * 0.5
                     readonly property real orbitR: Math.min(orbit.width, orbit.height) * 0.36
-                    readonly property bool isHeart: index % 2 === 0
+                    readonly property bool isPaw: index % 2 === 0
 
-                    kind: isHeart ? "heart" : "sparkle"
-                    width: isHeart ? 8 : 7
-                    height: isHeart ? 8 : 7
+                    kind: isPaw ? "paw" : "bone"
+                    width: isPaw ? 8 : 7
+                    height: isPaw ? 8 : 7
                     x: orbit.width * 0.5 + Math.cos(orbAngle) * orbitR - width * 0.5
                     y: orbit.height * 0.5 + Math.sin(orbAngle) * orbitR - height * 0.5
                     rotation: -orbit.rotation
-                    fillColor: isHeart ? QtBijou.rose(control.palette)
+                    fillColor: isPaw ? QtBijou.rose(control.palette)
                                        : QtBijou.lace(control.palette)
                     accentColor: QtBijou.pearl(control.palette)
                     opacity: 0.35 + 0.65 * ((index + 1) / 8)

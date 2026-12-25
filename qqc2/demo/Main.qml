@@ -7,14 +7,14 @@ ApplicationWindow {
     visible: true
     width: 940
     height: 760
-    title: "QtBijou QQC2"
+    title: "QtBijou Puppygirl QQC2"
 
     color: palette.window
 
     menuBar: MenuBar {
         Menu {
             title: "File"
-            MenuItem { text: "Heart Checked"; checkable: true; checked: true }
+            MenuItem { text: "Paw Checked"; checkable: true; checked: true }
             MenuItem { text: "Open" }
             MenuSeparator { }
             MenuItem { text: "Quit"; onTriggered: Qt.quit() }
@@ -26,18 +26,18 @@ ApplicationWindow {
             MenuItem { text: "Paste" }
         }
         Menu {
-            title: "Lace"
-            MenuItem { text: "Ribbons" }
+            title: "Puppy"
+            MenuItem { text: "Treats" }
         }
     }
 
     header: ToolBar {
         RowLayout {
             anchors.fill: parent
-            ToolButton { text: "Ribbon" }
+            ToolButton { text: "Collar" }
             ToolSeparator { }
             ToolButton { text: "Toggle"; checkable: true; checked: true }
-            ToolButton { text: "Pearl" }
+            ToolButton { text: "Bell" }
             Item { Layout.fillWidth: true }
             PageIndicator { count: 5; currentIndex: 2 }
         }
@@ -49,7 +49,7 @@ ApplicationWindow {
         spacing: 14
 
         GroupBox {
-            title: "Buttons & Charms"
+            title: "Buttons & Paws"
             Layout.fillWidth: true
 
             ColumnLayout {
@@ -63,24 +63,24 @@ ApplicationWindow {
                     Button { text: "Default"; highlighted: true }
                     Button { text: "Toggled"; checkable: true; checked: true }
                     Button { text: "Disabled"; enabled: false }
-                    RoundButton { text: "♥"; highlighted: true }
+                    RoundButton { text: "🐾"; highlighted: true }
                 }
 
                 RowLayout {
                     spacing: 16
 
-                    CheckBox { text: "Heart Check"; checked: true }
+                    CheckBox { text: "Paw Check"; checked: true }
                     CheckBox { text: "Tristate"; tristate: true; checkState: Qt.PartiallyChecked }
-                    RadioButton { text: "Star Brooch"; checked: true }
+                    RadioButton { text: "Paw Brooch"; checked: true }
                     RadioButton { text: "Option B" }
-                    Switch { text: "Corset Switch"; checked: true }
+                    Switch { text: "Collar Switch"; checked: true }
                     Switch { text: "Off" }
                 }
             }
         }
 
         GroupBox {
-            title: "Ribbons, Dials & Inputs"
+            title: "Collars, Dials & Inputs"
             Layout.fillWidth: true
 
             ColumnLayout {
@@ -89,19 +89,19 @@ ApplicationWindow {
 
                 TabBar {
                     Layout.fillWidth: true
-                    TabButton { text: "Dollhouse" }
-                    TabButton { text: "Ribbons" }
-                    TabButton { text: "Keepsakes" }
+                    TabButton { text: "Kennel" }
+                    TabButton { text: "Treats" }
+                    TabButton { text: "Toys" }
                 }
 
                 RowLayout {
                     spacing: 12
                     ComboBox {
-                        model: ["Velvet", "Satin Ribbon", "Eyelet Lace", "Picot Stitch"]
+                        model: ["Paw Pink", "Collar Bell", "Cream Trim", "Cocoa Ears"]
                         currentIndex: 1
                     }
                     SpinBox { value: 42 }
-                    TextField { text: "Lace & velvet ribbons"; Layout.fillWidth: true }
+                    TextField { text: "Paws, collars & bells"; Layout.fillWidth: true }
                 }
 
                 RowLayout {
@@ -144,7 +144,7 @@ ApplicationWindow {
         }
 
         GroupBox {
-            title: "Scrollable Keepsakes"
+            title: "Scrollable Treats"
             Layout.fillWidth: true
             Layout.fillHeight: true
 
@@ -153,7 +153,7 @@ ApplicationWindow {
                 clip: true
 
                 TextArea {
-                    text: Array.from({ length: 30 }, (_, i) => "Line " + (i + 1) + " - velvet lace, satin bows & gothic hearts").join("\n")
+                    text: Array.from({ length: 30 }, (_, i) => "Line " + (i + 1) + " - paw prints, floppy ears, collars & bells").join("\n")
                     readOnly: true
                     wrapMode: TextArea.NoWrap
                 }

@@ -81,7 +81,7 @@ Rectangle {
 
         Repeater {
             model: 4
-            delegate: JiraiGlyph {
+            delegate: PuppyGlyph {
                 required property int index
                 readonly property real ang: index * Math.PI * 0.5 + Math.PI * 0.25
                 kind: "sparkle"
@@ -95,9 +95,9 @@ Rectangle {
         }
     }
 
-    JiraiGlyph {
-        id: heart
-        kind: "heart"
+    PuppyGlyph {
+        id: paw
+        kind: "paw"
         anchors.centerIn: parent
         width: parent.width - 4
         height: parent.height - 4
@@ -126,7 +126,7 @@ Rectangle {
                                    : QtBijou.disabledText(control.palette)
         }
 
-        JiraiGlyph {
+        PuppyGlyph {
             kind: "diamond"
             anchors.centerIn: parent
             width: 6

@@ -87,7 +87,7 @@ Rectangle {
         }
     }
 
-    // Pearl cameo sliding knob with embossed mini heart
+    // Pearl sliding knob with an embossed paw print
     Rectangle {
         id: handle
         x: Math.max(2, Math.min(parent.width - width - 2,
@@ -116,8 +116,8 @@ Rectangle {
         }
         Behavior on color { ColorAnimation { duration: 140 } }
 
-        JiraiGlyph {
-            kind: "heart"
+        PuppyGlyph {
+            kind: "paw"
             anchors.centerIn: parent
             width: 8.5
             height: 8.5

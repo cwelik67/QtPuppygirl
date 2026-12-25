@@ -1,8 +1,14 @@
 # QtBijou
 
-**QtBijou** is a jirai kei Qt 6 style for both QtWidgets and Qt Quick Controls 2,
-with procedural scalloped eyelet lace, embroidery stitching, satin gradients,
-ribbon bows, hearts, and pocket-watch dials driven by your active `QPalette`.
+**QtBijou** is a puppygirl Qt 6 style for both QtWidgets and Qt Quick
+Controls 2, with procedural paw prints, floppy dog ears, collar-and-bell
+slider handles, dog bones, scalloped trim, embroidery stitching and satin
+gradients driven by your active `QPalette`. Every motif is drawn in code
+(QPainter for QtWidgets, Canvas for Qt Quick), so there are no image assets
+to ship. This fork restyles the upstream jirai kei look into puppygirl:
+paw print check marks and tab brooches, ears perched on dials and group
+boxes, a studded collar with a gold bell for sliders, and bones in
+separators and progress bars.
 
 ### QtWidgets
 
@@ -69,9 +75,9 @@ nix build .#qtbijou-qqc2
 
 QtBijou adapts to both dark and light `QPalette`s:
 
-* `QPalette::LinkVisited` drives the primary rose accents (falling back to
+* `QPalette::LinkVisited` drives the primary paw pink accents (falling back to
   `Highlight` on generic palettes).
-* `QPalette::Midlight` drives lace and embroidery tones (falling back to
+* `QPalette::Midlight` drives cream trim and embroidery tones (falling back to
   contrast-derived outlines).
 
 ## Compatibility

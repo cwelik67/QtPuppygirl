@@ -16,7 +16,7 @@ Item {
     implicitHeight: 17
 
     // Cute 8-petal scalloped lace medallion rim
-    JiraiGlyph {
+    PuppyGlyph {
         anchors.fill: parent
         kind: "rosette"
         petals: 8
@@ -34,8 +34,8 @@ Item {
                      : Qt.alpha(QtBijou.stitch(control.palette), 0.65)
     }
 
-    JiraiGlyph {
-        kind: "sparkle"
+    PuppyGlyph {
+        kind: "paw"
         anchors.centerIn: parent
         width: parent.width - 6
         height: parent.height - 6

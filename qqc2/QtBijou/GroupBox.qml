@@ -33,8 +33,8 @@ T.GroupBox {
             verticalAlignment: Text.AlignVCenter
         }
 
-        JiraiGlyph {
-            kind: "sparkle"
+        PuppyGlyph {
+            kind: "paw"
             anchors.verticalCenter: parent.verticalCenter
             width: 7
             height: 7
@@ -64,17 +64,16 @@ T.GroupBox {
             cornerSparkles: true
         }
 
-        // Miniature satin ribbon bow perched on the top-right corner
-        JiraiGlyph {
-            kind: "bow"
-            withTails: false
-            x: parent.width - 23
+        // Floppy puppy ears perched on the top-right corner
+        PuppyGlyph {
+            kind: "ears"
+            x: parent.width - 26
             y: -4.5
-            width: 17
-            height: 11
+            width: 21
+            height: 13
             fillColor: QtBijou.rose(control.palette)
             accentColor: QtBijou.pearl(control.palette)
-            knotColor: QtBijou.pearl(control.palette)
+            knotColor: QtBijou.bell(control.palette)
             strokeColor: QtBijou.roseDeep(control.palette)
             visible: control.enabled && parent.width >= 90 && parent.height >= 36
         }

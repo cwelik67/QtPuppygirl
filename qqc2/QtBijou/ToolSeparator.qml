@@ -29,11 +29,11 @@ T.ToolSeparator {
             color: QtBijou.stitch(control.palette)
         }
 
-        JiraiGlyph {
+        PuppyGlyph {
             anchors.centerIn: parent
-            width: 5
-            height: 5
-            kind: "diamond"
+            width: control.vertical ? 10 : 14
+            height: 8
+            kind: "bone"
             fillColor: QtBijou.rose(control.palette)
         }
     }

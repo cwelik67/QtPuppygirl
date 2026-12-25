@@ -6,7 +6,7 @@ CheckIndicator 6.0 CheckIndicator.qml
 CopyAction 6.0 CopyAction.qml
 CutAction 6.0 CutAction.qml
 DeleteAction 6.0 DeleteAction.qml
-JiraiGlyph 6.0 JiraiGlyph.qml
+PuppyGlyph 6.0 PuppyGlyph.qml
 LaceTrim 6.0 LaceTrim.qml
 PasteAction 6.0 PasteAction.qml
 RadioIndicator 6.0 RadioIndicator.qml

@@ -62,7 +62,7 @@ T.DoubleSpinBox {
              : control.up.hovered ? QtBijou.buttonColor(control.palette, false, false, true)
                                   : "transparent"
 
-        JiraiGlyph {
+        PuppyGlyph {
             anchors.centerIn: parent
             width: 8
             height: 8
@@ -88,7 +88,7 @@ T.DoubleSpinBox {
              : control.down.hovered ? QtBijou.buttonColor(control.palette, false, false, true)
                                     : "transparent"
 
-        JiraiGlyph {
+        PuppyGlyph {
             anchors.centerIn: parent
             width: 8
             height: 8

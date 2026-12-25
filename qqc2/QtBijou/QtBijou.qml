@@ -60,6 +60,33 @@ QtObject {
         return Qt.darker(rose(palette), isLightPalette(palette) ? 1.28 : 1.38);
     }
 
+    // Puppygirl palette aliases. The style still follows the active
+    // QPalette, these just name the roles the puppy motifs use.
+    function pawPink(palette) {
+        return rose(palette);
+    }
+
+    function collar(palette) {
+        return roseDeep(palette);
+    }
+
+    function cream(palette) {
+        return pearl(palette);
+    }
+
+    function cocoa(palette) {
+        if (!palette)
+            return "transparent";
+        return mergedColors("#8a5a44", palette.windowText,
+                            isLightPalette(palette) ? 72 : 45);
+    }
+
+    function bell(palette) {
+        if (!palette)
+            return "transparent";
+        return mergedColors("#f6c453", rose(palette), 82);
+    }
+
     // Lace tone from midlight with guaranteed contrast.
     function lace(palette) {
         if (!palette)

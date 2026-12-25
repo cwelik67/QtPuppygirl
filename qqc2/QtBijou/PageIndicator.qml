@@ -19,7 +19,7 @@ T.PageIndicator {
     padding: 4
     spacing: 6
 
-    delegate: JiraiGlyph {
+    delegate: PuppyGlyph {
         required property int index
         readonly property bool isCurrent: index === control.currentIndex
 
@@ -27,7 +27,7 @@ T.PageIndicator {
         implicitHeight: isCurrent ? 10 : 7
         anchors.verticalCenter: parent ? parent.verticalCenter : undefined
 
-        kind: isCurrent ? "heart" : "diamond"
+        kind: isCurrent ? "paw" : "diamond"
         fillColor: isCurrent ? QtBijou.rose(control.palette) : QtBijou.lace(control.palette)
         accentColor: isCurrent ? QtBijou.pearl(control.palette) : "transparent"
         opacity: isCurrent ? 1.0 : control.pressed ? 0.75 : 0.55
