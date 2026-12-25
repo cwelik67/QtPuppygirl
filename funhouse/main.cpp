@@ -1,5 +1,5 @@
 #include "PhTestApp.h"
-#include "phantomstyle.h"
+#include "qtbijoustyle.h"
 #include <QMainWindow>
 #ifdef BUILD_WITH_EASY_PROFILER
 #include <easy/profiler.h>
@@ -35,11 +35,11 @@ int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_UseHighDpiPixmaps, true);
   // Set style and palette here to prevent qpa from doing stuff during style
   // init in QApplication constructor.
-  // QApplication::setStyle(new PhantomStyle);
+  // QApplication::setStyle(new QtBijouStyle);
   // QApplication::setPalette(namedColorSchemePalette(Carbon));
   // QApplication::setLayoutDirection(Qt::RightToLeft);
   PhTestApp a(argc, argv);
-  QApplication::setStyle(new PhantomStyle);
+  QApplication::setStyle(new QtBijouStyle);
   // Setting the font for the whole application will override qpa
   // widget-specific fonts, like slightly larger fonts used for QMenuBar/item.
   //

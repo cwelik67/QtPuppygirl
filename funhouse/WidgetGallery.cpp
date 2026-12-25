@@ -49,7 +49,7 @@
 ****************************************************************************/
 
 #include "WidgetGallery.h"
-#include "phantomstyle.h"
+#include "qtbijoustyle.h"
 #include <QCommonStyle>
 #include <QToolButton>
 #include <QtWidgets>
@@ -59,7 +59,7 @@ WidgetGallery::WidgetGallery(QWidget* parent) : QWidget(parent) {
   originalPalette = QApplication::palette();
 
   styleComboBox = new QComboBox;
-  styleComboBox->addItem("Phantom");
+  styleComboBox->addItem("QtBijou");
   styleComboBox->addItems(QStyleFactory::keys());
   styleComboBox->addItem("Common");
   // custom font useful for testing font issues in combo box
@@ -119,7 +119,7 @@ WidgetGallery::WidgetGallery(QWidget* parent) : QWidget(parent) {
   setLayout(mainLayout);
 
   setWindowTitle(tr("Styles"));
-  // changeStyle("Phantom");
+  // changeStyle("QtBijou");
 }
 //! [4]
 
@@ -127,8 +127,8 @@ WidgetGallery::WidgetGallery(QWidget* parent) : QWidget(parent) {
 void WidgetGallery::changeStyle(const QString& styleName)
 //! [5] //! [6]
 {
-  if (styleName == "Phantom") {
-    QApplication::setStyle(new PhantomStyle);
+  if (styleName == "QtBijou") {
+    QApplication::setStyle(new QtBijouStyle);
   } else if (styleName == "Common") {
     QApplication::setStyle(new QCommonStyle);
   } else {

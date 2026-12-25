@@ -1,31 +1,27 @@
-# Phantom Qt Quick Controls style
+# QtBijou Qt Quick Controls style
 
-This directory contains a Qt Quick Controls style that ports the Phantom look
-to QML. It is based on Qt's Fusion style and keeps the original Qt license
-headers on the derived files.
+This directory contains the Qt Quick Controls 2 counterpart to the QtBijou
+QtWidgets style. It is based on Qt's Fusion style and keeps the original Qt
+license headers on the derived files.
 
 ## Usage
 
 Point `QML2_IMPORT_PATH` at this directory and select the style:
 
 ```sh
-QML2_IMPORT_PATH=/path/to/phantomstyle/qqc2 \
-QT_QUICK_CONTROLS_STYLE=Phantom \
+QML2_IMPORT_PATH=/path/to/qtbijou/qqc2 \
+QT_QUICK_CONTROLS_STYLE=QtBijou \
 qml qqc2/demo/Main.qml
 ```
 
-The flake exposes the same files as `phantomstyle-qqc2`, installed under the
-Qt QML prefix as `Phantom`.
+The flake exposes the same files as `qtbijou-qqc2`, installed under the
+Qt QML prefix as `QtBijou`.
 
 ## Coverage
 
-Most standard Qt Quick Controls are implemented: buttons, check boxes, radio
-buttons, switches, tabs, menus, combo boxes, spin boxes, sliders, progress
-bars, scroll bars, text fields and delegates.
-
-`BusyIndicator` and `Dial` are not reimplemented yet. They fall back to the
-Fusion style through the `import QtQuick.Controls.Fusion auto` line in the
-style's `qmldir`.
+All standard Qt Quick Controls are implemented, including buttons, check
+boxes, radio buttons, switches, tabs, menus, combo boxes, spin boxes, sliders,
+progress bars, busy indicators, dials, scroll bars, text fields and delegates.
 
 Kirigami-specific components are not part of Qt Quick Controls and are not
 covered by this style. They use `Kirigami.Theme` and custom QML, so they need

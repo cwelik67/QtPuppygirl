@@ -1,4 +1,4 @@
-#include "phantomcolor.h"
+#include "qtbijoucolor.h"
 #include <QColorDialog>
 #include <QDebug>
 #include <QLabel>
@@ -8,8 +8,8 @@
 #include <QVBoxLayout>
 #include <QtEvents>
 
-using Rgb = Phantom::Rgb;
-using Hsl = Phantom::Hsl;
+using Rgb = QtBijou::Rgb;
+using Hsl = QtBijou::Hsl;
 
 Q_NEVER_INLINE static QColor
 mergedColors(const QColor& colorA, const QColor& colorB, int factor = 0) {
@@ -41,7 +41,7 @@ protected:
     QColor to = colorB;
     for (int i = 0; i < 256; ++i) {
       p.fillRect(QRect(i, 0, 1, 25), mergedColors(to, from, i));
-      QColor c = Phantom::lerpQColor(from, to, (double)i / 255.0);
+      QColor c = QtBijou::lerpQColor(from, to, (double)i / 255.0);
       p.fillRect(QRect(i, 25, 1, 25), c);
 
       double alpha = (double)i / 255.0;
@@ -49,7 +49,7 @@ protected:
       Rgb rgbt = Rgb::ofQColor(to);
       Hsl hslf = Hsl::ofRgb(rgbf);
       Hsl hslt = Hsl::ofRgb(rgbt);
-      double l = Phantom::lerp(hslf.l, hslt.l, alpha);
+      double l = QtBijou::lerp(hslf.l, hslt.l, alpha);
       Rgb rgbr = Rgb::lerp(rgbf, rgbt, alpha);
       Hsl hslr = Hsl::ofRgb(rgbr);
       hslr.l = l;
@@ -80,7 +80,7 @@ ColorTest::ColorTest(QWidget* parent) : QWidget(parent) {
   connect(slider, &QSlider::valueChanged, bandWidget,
           [bandWidget, glabel](int val) {
             double v = (double)val / 1000.0;
-            v = Phantom::lerp(0.1, 12.0, v);
+            v = QtBijou::lerp(0.1, 12.0, v);
             bandWidget->gamma = v;
             bandWidget->update();
             glabel->setText(QString::number(v, 'g', 4));

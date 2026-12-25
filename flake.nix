@@ -1,5 +1,5 @@
 {
-  description = "Qt 6 port of PhantomStyle, with QtWidgets and Qt Quick Controls styles";
+  description = "QtBijou: jirai kei Qt 6 style for QtWidgets and Qt Quick Controls";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -18,7 +18,7 @@
       package =
         pkgs:
         pkgs.stdenv.mkDerivation {
-          pname = "phantomstyle";
+          pname = "qtbijou";
           inherit version;
           src = self;
 
@@ -29,7 +29,7 @@
           buildPhase = ''
             runHook preBuild
             cd "$NIX_BUILD_TOP/$sourceRoot/src/styleplugin"
-            ${pkgs.qt6.qtbase}/bin/qmake6 phantomstyleplugin.pro
+            ${pkgs.qt6.qtbase}/bin/qmake6 qtbijoustyleplugin.pro
             make -j"$NIX_BUILD_CORES"
             runHook postBuild
           '';
@@ -37,18 +37,17 @@
           installPhase = ''
             runHook preInstall
             cd "$NIX_BUILD_TOP/$sourceRoot"
-            install -Dm755 src/styleplugin/libphantomstyleplugin.so \
-              "$out/${pkgs.qt6.qtbase.qtPluginPrefix}/styles/libphantomstyleplugin.so"
+            install -Dm755 src/styleplugin/libqtbijoustyleplugin.so \
+              "$out/${pkgs.qt6.qtbase.qtPluginPrefix}/styles/libqtbijoustyleplugin.so"
             install -Dm644 README.md \
-              "$out/share/doc/phantomstyle/README.md"
+              "$out/share/doc/qtbijou/README.md"
             install -Dm644 LICENSE \
-              "$out/share/licenses/phantomstyle/LICENSE"
+              "$out/share/licenses/qtbijou/LICENSE"
             runHook postInstall
           '';
 
           meta = {
-            description = "Qt 6 port of PhantomStyle";
-            homepage = "https://github.com/surfaceflinger/phantomstyle";
+            description = "QtBijou jirai kei Qt 6 style plugin";
             license = pkgs.lib.licenses.lgpl21Plus;
             platforms = pkgs.lib.platforms.linux;
           };
@@ -57,7 +56,7 @@
       qqc2Package =
         pkgs:
         pkgs.stdenvNoCC.mkDerivation {
-          pname = "phantomstyle-qqc2";
+          pname = "qtbijou-qqc2";
           inherit version;
           src = self;
 
@@ -67,17 +66,16 @@
             runHook preInstall
             cd "$NIX_BUILD_TOP/$sourceRoot"
             mkdir -p "$out/${pkgs.qt6.qtbase.qtQmlPrefix}"
-            cp -r qqc2/Phantom "$out/${pkgs.qt6.qtbase.qtQmlPrefix}/Phantom"
+            cp -r qqc2/QtBijou "$out/${pkgs.qt6.qtbase.qtQmlPrefix}/QtBijou"
             install -Dm644 qqc2/README.md \
-              "$out/share/doc/phantomstyle-qqc2/README.md"
+              "$out/share/doc/qtbijou-qqc2/README.md"
             install -Dm644 LICENSE \
-              "$out/share/licenses/phantomstyle-qqc2/LICENSE"
+              "$out/share/licenses/qtbijou-qqc2/LICENSE"
             runHook postInstall
           '';
 
           meta = {
-            description = "Phantom-flavoured Qt Quick Controls style";
-            homepage = "https://github.com/surfaceflinger/phantomstyle";
+            description = "QtBijou jirai kei Qt Quick Controls 2 style";
             license = pkgs.lib.licenses.lgpl3Plus;
             platforms = pkgs.lib.platforms.linux;
           };
@@ -92,8 +90,8 @@
         {
           qt.enable = lib.mkDefault true;
           home.packages = [ (self.lib.mkQqc2Package pkgs) ];
-          home.sessionVariables.QT_QUICK_CONTROLS_STYLE = lib.mkForce "Phantom";
-          systemd.user.sessionVariables.QT_QUICK_CONTROLS_STYLE = lib.mkForce "Phantom";
+          home.sessionVariables.QT_QUICK_CONTROLS_STYLE = lib.mkForce "QtBijou";
+          systemd.user.sessionVariables.QT_QUICK_CONTROLS_STYLE = lib.mkForce "QtBijou";
         };
 
       homeModule =
@@ -106,7 +104,7 @@
         {
           imports = [ qqc2Module ];
 
-          options.qt.phantomstyle.envStyleOverride = lib.mkOption {
+          options.qt.qtbijou.envStyleOverride = lib.mkOption {
             type = lib.types.bool;
             default = false;
             description = ''
@@ -120,14 +118,14 @@
 
           config = {
             qt.enable = lib.mkDefault true;
-            qt.style.name = lib.mkForce "phantom";
+            qt.style.name = lib.mkForce "qtbijou";
             qt.style.package = lib.mkForce [ (self.lib.mkPackage pkgs) ];
 
             home.sessionVariables.QT_STYLE_OVERRIDE = lib.mkForce (
-              if config.qt.phantomstyle.envStyleOverride then "Phantom" else ""
+              if config.qt.qtbijou.envStyleOverride then "QtBijou" else ""
             );
             systemd.user.sessionVariables.QT_STYLE_OVERRIDE = lib.mkForce (
-              if config.qt.phantomstyle.envStyleOverride then "Phantom" else ""
+              if config.qt.qtbijou.envStyleOverride then "QtBijou" else ""
             );
           };
         };
@@ -138,13 +136,13 @@
 
       packages = forAllSystems (pkgs: {
         default = package pkgs;
-        phantomstyle = package pkgs;
-        phantomstyle-qqc2 = qqc2Package pkgs;
+        qtbijou = package pkgs;
+        qtbijou-qqc2 = qqc2Package pkgs;
       });
 
       homeModules = {
         default = homeModule;
-        phantomstyle = homeModule;
+        qtbijou = homeModule;
         qqc2 = qqc2Module;
       };
     };

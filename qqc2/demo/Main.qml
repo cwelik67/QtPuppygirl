@@ -5,16 +5,16 @@ import QtQuick.Layouts
 ApplicationWindow {
     id: window
     visible: true
-    width: 1000
+    width: 940
     height: 760
-    title: "Phantom QQC2"
+    title: "QtBijou QQC2"
 
     color: palette.window
 
     menuBar: MenuBar {
         Menu {
             title: "File"
-            MenuItem { text: "New" }
+            MenuItem { text: "Heart Checked"; checkable: true; checked: true }
             MenuItem { text: "Open" }
             MenuSeparator { }
             MenuItem { text: "Quit"; onTriggered: Qt.quit() }
@@ -25,6 +25,22 @@ ApplicationWindow {
             MenuItem { text: "Copy" }
             MenuItem { text: "Paste" }
         }
+        Menu {
+            title: "Lace"
+            MenuItem { text: "Ribbons" }
+        }
+    }
+
+    header: ToolBar {
+        RowLayout {
+            anchors.fill: parent
+            ToolButton { text: "Ribbon" }
+            ToolSeparator { }
+            ToolButton { text: "Toggle"; checkable: true; checked: true }
+            ToolButton { text: "Pearl" }
+            Item { Layout.fillWidth: true }
+            PageIndicator { count: 5; currentIndex: 2 }
+        }
     }
 
     ColumnLayout {
@@ -32,44 +48,39 @@ ApplicationWindow {
         anchors.margins: 16
         spacing: 14
 
-        Label {
-            text: "Phantom Qt Quick Controls"
-            font.pixelSize: 22
-            font.bold: true
-        }
-
         GroupBox {
-            title: "Buttons and indicators"
+            title: "Buttons & Charms"
             Layout.fillWidth: true
 
             ColumnLayout {
                 anchors.fill: parent
-                spacing: 8
+                spacing: 10
 
                 RowLayout {
-                    spacing: 16
+                    spacing: 14
 
                     Button { text: "Normal" }
                     Button { text: "Default"; highlighted: true }
+                    Button { text: "Toggled"; checkable: true; checked: true }
                     Button { text: "Disabled"; enabled: false }
-                    CheckBox { text: "Checked"; checked: true }
-                    CheckBox { text: "Tristate"; tristate: true; checkState: Qt.PartiallyChecked }
-                    RadioButton { text: "Radio"; checked: true }
-                    Switch { text: "Switch"; checked: true }
+                    RoundButton { text: "♥"; highlighted: true }
                 }
 
                 RowLayout {
                     spacing: 16
 
-                    CheckBox { text: "Disabled check"; checked: true; enabled: false }
-                    RadioButton { text: "Disabled radio"; checked: true; enabled: false }
-                    Switch { text: "Disabled switch"; checked: true; enabled: false }
+                    CheckBox { text: "Heart Check"; checked: true }
+                    CheckBox { text: "Tristate"; tristate: true; checkState: Qt.PartiallyChecked }
+                    RadioButton { text: "Star Brooch"; checked: true }
+                    RadioButton { text: "Option B" }
+                    Switch { text: "Corset Switch"; checked: true }
+                    Switch { text: "Off" }
                 }
             }
         }
 
         GroupBox {
-            title: "Tabs and inputs"
+            title: "Ribbons, Dials & Inputs"
             Layout.fillWidth: true
 
             ColumnLayout {
@@ -77,35 +88,63 @@ ApplicationWindow {
                 spacing: 10
 
                 TabBar {
-                    TabButton { text: "One" }
-                    TabButton { text: "Two" }
-                    TabButton { text: "Three" }
+                    Layout.fillWidth: true
+                    TabButton { text: "Dollhouse" }
+                    TabButton { text: "Ribbons" }
+                    TabButton { text: "Keepsakes" }
                 }
 
                 RowLayout {
                     spacing: 12
                     ComboBox {
-                        model: ["Alpha", "Bravo", "Charlie", "Delta"]
+                        model: ["Velvet", "Satin Ribbon", "Eyelet Lace", "Picot Stitch"]
                         currentIndex: 1
                     }
-                    SpinBox { value: 40 }
-                    TextField { placeholderText: "Text field"; Layout.preferredWidth: 220 }
+                    SpinBox { value: 42 }
+                    TextField { text: "Lace & velvet ribbons"; Layout.fillWidth: true }
                 }
 
-                Slider {
+                RowLayout {
+                    spacing: 16
                     Layout.fillWidth: true
-                    value: 0.4
-                }
 
-                ProgressBar {
-                    Layout.fillWidth: true
-                    value: 0.4
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 10
+
+                        Slider {
+                            Layout.fillWidth: true
+                            value: 0.62
+                        }
+
+                        ProgressBar {
+                            Layout.fillWidth: true
+                            value: 0.68
+                        }
+
+                        ProgressBar {
+                            Layout.fillWidth: true
+                            indeterminate: true
+                        }
+                    }
+
+                    Dial {
+                        value: 0.72
+                        implicitWidth: 78
+                        implicitHeight: 78
+                    }
+
+                    BusyIndicator {
+                        running: true
+                        implicitWidth: 48
+                        implicitHeight: 48
+                    }
                 }
             }
         }
 
         GroupBox {
-            title: "Scrollable content"
+            title: "Scrollable Keepsakes"
             Layout.fillWidth: true
             Layout.fillHeight: true
 
@@ -114,7 +153,7 @@ ApplicationWindow {
                 clip: true
 
                 TextArea {
-                    text: Array.from({ length: 40 }, (_, i) => "Line " + (i + 1)).join("\n")
+                    text: Array.from({ length: 30 }, (_, i) => "Line " + (i + 1) + " - velvet lace, satin bows & gothic hearts").join("\n")
                     readOnly: true
                     wrapMode: TextArea.NoWrap
                 }

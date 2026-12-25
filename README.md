@@ -1,360 +1,90 @@
-> And some say it's still using desktop computers, even to this day 👻
+# QtBijou
 
-![phantom screenshot light](https://raw.githubusercontent.com/wiki/randrew/phantomstyle/images/phantom_demo_1x_light_3.png)
+**QtBijou** is a jirai kei Qt 6 style for both QtWidgets and Qt Quick Controls 2,
+with procedural scalloped eyelet lace, embroidery stitching, satin gradients,
+ribbon bows, hearts, and pocket-watch dials driven by your active `QPalette`.
 
-![phantom screenshot dark](https://raw.githubusercontent.com/wiki/randrew/phantomstyle/images/phantom_demo_1x_dark_3.png)
+### QtWidgets
 
-[More screenshots](https://github.com/randrew/phantomstyle/wiki/Comparison-Screenshots)
+![QtBijou QtWidgets dark](screenshots/widgets-dark.png)
 
-**This is a Qt 6 port of PhantomStyle.** It is based on
-[randrew/phantomstyle](https://github.com/randrew/phantomstyle) at commit
-`309c97a` and keeps the original look, with a few targeted improvements listed
-in [Changes in this fork](#changes-in-this-fork).
+![QtBijou QtWidgets light](screenshots/widgets-light.png)
 
-## Phantom Style
+### Qt Quick Controls 2
 
-Phantom is a QStyle for Qt which began as an overhaul of QFusionStyle. Similar
-to Fusion, it's designed to be a looks-the-same cross-platform style. It looks
-native to nobody, but familiar to many. It has the visual appearance of a
-traditional GUI, and does not adopt a "modern flat" style. Compared to Fusion,
-it has many fixes, objective improvements, and subjective improvements:
+![QtBijou QQC2 dark](screenshots/qqc2-dark.png)
 
-* [Usage](#usage)
-* [Compatibility](#compatibility)
-* [Changes in this fork](#changes-in-this-fork)
-* [Changes from QFusionStyle](#changes-from-qfusionstyle)
-* [License](#license)
-* [TODO](#todo)
+![QtBijou QQC2 light](screenshots/qqc2-light.png)
+
+It is forked from [randrew/phantomstyle](https://github.com/randrew/phantomstyle)
+(via its Qt 6 port) and retains PhantomStyle's CIELUV color derivation, flat
+palette swatch cache, and dependency-free single-plugin architecture.
 
 ## Usage
 
 ### Built into an application
 
-Add `src/phantom/phantom.pri` to your qmake .pro file for your project. There
-are no additional dependencies. It's also safe to construct a PhantomStyle
-object before instantiating a QApplication, because it doesn't interact with
-the environment or anything else.
+Add `src/qtbijou/qtbijou.pri` to your qmake `.pro` file. There are no additional
+dependencies, and `QtBijouStyle` can be constructed before `QApplication`.
 
 ### As a QStylePlugin
 
-A style plugin is available: [phantomstyleplugin.pro](src/styleplugin/phantomstyleplugin.pro)
+Build [qtbijoustyleplugin.pro](src/styleplugin/qtbijoustyleplugin.pro) to produce
+`libqtbijoustyleplugin.so` (style key `qtbijou`).
 
 ### Nix flake
 
-The flake exposes the Qt 6 style plugin and a Home Manager module:
+The flake exposes the Qt 6 style plugin, the Qt Quick Controls 2 style, and
+Home Manager modules:
 
 ```nix
-inputs.phantomstyle.url = "github:surfaceflinger/phantomstyle";
-
 # in a Home Manager configuration
-imports = [ inputs.phantomstyle.homeModules.default ];
+imports = [ inputs.qtbijou.homeModules.default ];
 ```
 
-Importing the module installs the plugin, enables Qt configuration if needed,
-and sets `qt.style.name` to `phantom`. It also installs the Qt Quick Controls
-style and sets `QT_QUICK_CONTROLS_STYLE=Phantom`. It leaves the platform theme
-alone, so it can be used together with stylix and qt6ct.
+Importing `homeModules.default` installs the QtWidgets plugin, sets
+`qt.style.name` to `qtbijou`, installs the Qt Quick Controls 2 style, and sets
+`QT_QUICK_CONTROLS_STYLE=QtBijou`. It leaves the platform theme alone so it
+works alongside platform themes such as qt6ct.
 
 By default `QT_STYLE_OVERRIDE` is forced empty so qt6ct's
-`Appearance.style=phantom` selects the style. This is the correct behavior: the
-platform theme owns the style selection.
-
-`QT_STYLE_OVERRIDE` is a process-wide environment hack that bypasses the
-platform theme and can break applications. Set
-`qt.phantomstyle.envStyleOverride = true` only when you explicitly need to
-force `QT_STYLE_OVERRIDE=phantom`.
+`Appearance.style=qtbijou` selects the style. Set
+`qt.qtbijou.envStyleOverride = true` only when you explicitly need to force
+`QT_STYLE_OVERRIDE=QtBijou`.
 
 The Qt Quick style can be enabled without the QtWidgets style:
 
 ```nix
-imports = [ inputs.phantomstyle.homeModules.qqc2 ];
+imports = [ inputs.qtbijou.homeModules.qqc2 ];
 ```
 
 The packages can also be built directly:
 
 ```sh
-nix build github:surfaceflinger/phantomstyle#phantomstyle
-nix build github:surfaceflinger/phantomstyle#phantomstyle-qqc2
+nix build .#qtbijou
+nix build .#qtbijou-qqc2
 ```
+
+## Palette integration
+
+QtBijou adapts to both dark and light `QPalette`s:
+
+* `QPalette::LinkVisited` drives the primary rose accents (falling back to
+  `Highlight` on generic palettes).
+* `QPalette::Midlight` drives lace and embroidery tones (falling back to
+  contrast-derived outlines).
 
 ## Compatibility
 
-This fork is ported to Qt 6 and tested with Qt 6.12 on Linux. The upstream
-project supported Qt 5.9 and later.
-
-Uses `auto` from C++11, so C++11 is needed. C++14 and later are not needed.
-
-## Changes in this fork
-
-This fork is based on upstream PhantomStyle commit `309c97a` and ports it to
-Qt 6. The port itself only contains compatibility changes; the painting code is
-unchanged.
-
-The fork adds a small set of visual fixes on top:
-
-* Selected tabs get a highlight stripe along their outer edge.
-* Item-view grid lines are lighter and more readable in dark palettes.
-* Checkbox and radio button borders are lighter and more visible in dark
-  palettes.
-* A Phantom-flavoured Qt Quick Controls style lives in `qqc2/`, based on
-  Qt's Fusion QML style.
-
-The original scrollbars, sliders, push buttons, menu layout and tree-view
-metrics are kept unchanged.
-
-The Qt 6 compatibility changes are based on
-[cristianadam/phantomstyle](https://github.com/cristianadam/phantomstyle). The
-tab stripe and the dark-palette grid and border tweaks are also adapted from
-that fork.
-
-## Changes from QFusionStyle
-
-The following is the upstream PhantomStyle change list and still applies to
-this port.
-
-* Fixed many code and logic errors: unaligned reads/writes, dead and
-  unreachable code paths, redundant allocations, unused variables.
-
-* Fixed many drawing mistakes: filled regions which are never seen, off-by-1
-  and misalignment, unnecessary QPainter transformations, unnecessary use of
-  anti-aliasing for solid rectangles, misaligned arrows in scrollbar buttons
-  and spinboxes, garbage lines and artifacts in the grooves of scrollbars.
-
-* Fixed bad drawing at high DPI: QPen lines which are misaligned, incorrect
-  line thickness, broken and interrupted lines between connected elements (tabs
-  and tab bars, etc.), misaligned or disconnect outlines and their associated
-  inner fills, incorrect scaling of certain parts of a shape and others
-  unscaled, unnecessary use of QPen anti-aliased lines to draw straight
-  rectangles of constant width.
-
-* Fixed bad drawing in right-to-left layout: borders and outlines on the wrong
-  side of rectangles (headers in item views, spinboxes, line edit borders),
-  edges and off-by-1 adjustments made to bounding rectangles (tab frame and tab
-  shapes, menu bar rulers, toolbar separators, grip handles), misalignment of
-  icons and shapes (indicators in menu items, check boxes, radio button
-  labels), clipped and invisible text (progress bar labels.)
-
-* Fixed broken metrics and sizing calculations for menu items, which over time
-  lead to QFusionStyle having to have more and more "safety space" added to the
-  horizontal size of menu items to avoid clipping stuff off. Phantom has
-  correct sizing of menu items, and doesn't make menus any wider than
-  necessary.
-
-* Replaced many constant sizes and pixel metrics with font-based calculations:
-  menu items (and more) now derive their metrics from the font being used, so
-  that they look more consistent across platforms which may use fonts for menus
-  that are distinct from other widgets. A constant, even when DPI scaled, may
-  give too little or too much space when the font size varies across a larger
-  range than you predicted.
-
-* Removed all use of QPixmapCache.
-
-  * QFusionStyle would aggressively cache the results of drawing certain shapes
-    (buttons shapes, for example) based on the input parameters of the style
-    option (size, state, palette, etc.) While this would speed up subsequent
-    repaints with the same input parameters, the initial painting is slower.
-
-  * QFusionStyle's use of QPixmapCache would lead to full occupancy of the
-    global QPixmapCache almost immediately: create a window with a few buttons,
-    then drag-resize the window. Within a few moments, all 10 megabytes of the
-    default QPixmapCache have been filled. Not only does this bloat memory
-    usage if the QPixmapCache would otherwise not have been used, but it causes
-    legitimate uses of the QPixmapCache to have their contents evicted on a
-    regular basis.
-
-  * QFusionStyle's use of QPixmapCache requires allocating and deallocating
-    string keys alongside what should have been simple painting operations.
-
-  * QFusionStyle's generated cache keys were too fragile: in several cases, the
-    cached pixmap would never be re-used, because the calculated cache key
-    would never be the same on subsequent calls to draw the widget.
-
-  * PhantomStyle draws significantly faster than QFusionStyle, and the caching
-    is no longer needed.
-
-* Removed all use of gradients and explicit alpha blending.
-
-  * QPainter has no color management, and on pixel buffers, blends in unmanaged
-    8-bit color. This means that blending operations between two colors (for
-    example, a gradient, or an alpha blend of one color on top of another)
-    produce unintuitive results. While your gradient that you chose and tested
-    with a light color scheme might appear fine, when used with a QPalette with
-    darker colors, the results may have far too little or too much contrast.
-    Hue shifting and unintended darkening or lightening also may occur.
-
-  * QPainter has no dithering capabilities, so banding would occur.
-
-  * QPainter's gradients and alpha blending are slow.
-
-  * The alpha blending done by QFusionStyle was almost always between two
-    constant colors that were known ahead of time, such as a shadow on top of a
-    base color, or a groupbox background on top of a window. The resulting
-    blended color could instead simply be calculated ahead of time and painted
-    as a solid rectangle, which is faster and can be color-corrected.
-
-  * Overuse of gradients makes QFusionStyle look like it's from a specific time
-    period (mid-2000s) instead of no time period at all.
-
-  * Note that hue shifting and lightness shifting will still occur on the edges
-    of anti-aliased shapes, like roundrect corners. This can only be solved by
-    QPainter being changed to perform color-correct blending.
-
-* Changed derived color calculations to use CIELUV-like colorspace
-
-    * QColor's .darker() and .lighter() were used by QFusionStyle to calculate
-      derived colors from another color. For example, outlines on a box, or
-      highlights on the inside of edges. QColor's .darker(), .lighter(),
-      .lightness(), and other functions have no rigor or defined meaning -- the
-      numbers are arbitrary and the output is unpredictable except when the
-      input color is similar to whatever the programmer or designer tested it
-      with. Using .lighter(120) on a near-black color will produce a different
-      amount of contrast than .lighter(120) on a brighter color.
-
-    * PhantomStyle instead uses a pseudo-CIELUV colorspace to derive its
-      colors, provided by some core code from the hsluv-c library. While not
-      perfect, it's a significant improvement, and allows PhantomStyle to more
-      consistently work with both light and dark QPalettes.
-
-* Removed many implicit QPen and QBrush allocations caused by calling
-  setBrush() and setPen() with QColor arguments. Instead, QPen and QBrush
-  instances are now persisted in a small cache (in small flat array, not a
-  QHash) that uses an accurate QPalette hash key calculation.
-  (QPalette::cacheKey() is not used, because it is prone to changing even when
-  the underlying values are the same.) This saves many, many small heap
-  allocations that would occur when QFusionStyle was performing painting
-  operations.
-
-* Disabled animations.
-
-  * Though there are not many uses of animations in QtWidgets, they could cause
-    problems. For example, dragging a QToolBar from its location in a
-    QMainWindow to another location would attempt to animate the layout changes
-    in the UI. But for complicated UIs in a large window, this would be too
-    slow to re-layout and repaint in realtime, and the UI would freeze up
-    during the time it should have been animating. This could cause the drop
-    zone detection to give incorrect results, and then the UI would both
-    stutter spastically *and* repeatedly freeze up during the drag operation.
-
-* Disabled and removed most mouse-over/hover repainting.
-
-  * QFusionStyle, for many widgets, would paint with different colors when the
-    user moused over certain elements, like buttons. However, on modern
-    composited desktops and especially when combined with event coalescing and
-    hardware-accelerated mouse drawing that skips the main compositing path,
-    this would cause the repainting of widgets to appear to occur long after
-    the mouse had already passed over the widget. The result would be a subtle
-    and persistent feeling of lag throughout in the UI.
-    
-  * For some widgets, QFusionStyle's alternate painting in the mouseover state
-    was either not noticeable or identical, resulting in redundant repainting
-    and event dispatching as the user moved their mouse cursor across the UI.
-
-  * `Qt::WA_Hover` and alternate painting is still used where it makes good
-    sense: menu items, tool buttons, and a few other cases.
-
-* Fixed style hints which affected the operation of QMenus.
-
-  * QFusionStyle specified "sloppy" submenu closing via
-    `SH_Menu_SloppySubMenus`, but didn't also specify that the submenus should
-    not be closed after a timeout if nothing else is moused over
-    (`SH_Menu_SubMenuDontStartSloppyOnLeave`). It also did not specify
-    `SH_Menu_SubMenuUniDirection` and several other hints which should have
-    been specified, which would cause the reactions of a QMenu to appear to lag
-    behind the user's movements or to close submenus unnecessarily.
-
-* Fixed QMenuBar items not being highlighted when in alt-key navigation mode.
-
-  * QFusionStyle specified the style hint allowing alt-key navigation for menu
-    bars (`SH_MenuBar_AltKeyNavigation`) but did not actually draw the focused
-    or highlighted menu bar item after the user had tapped the alt key. This
-    would cause Windows and Linux users to assume that alt key navigation did
-    not work in the program (because it had no visible indication that alt key
-    navigation mode had been entered) when in fact it actually did have an
-    effect, and would also cause the subsequent keypress on the keyboard to be
-    eaten by the QMenuBar.
-
-* Altered the metrics of many widgets so that they align correctly.
-
-  * Combo boxes are now the same height as push buttons, instead of being
-    off-by-1-or-2.
-
-  * Spinboxes are now the same height as line edits.
-
-  * Decorations in item view items are now the same height as a line of text by
-    default, so that decorated and undecorated items do not have differing row
-    heights. (Manual specification of decoration size still works.)
-
-  * Check marks and radio indicators are now visible alongside the icons in
-    menu items, if both are specified.
-
-* The border around the "current" item in an item view is now drawn in a way
-  that is actually visible, and is only drawn if necessary. The "current" focus
-  rect will not be drawn if there there is only one item selected and the
-  selected item is also the current item.
-
-* Added editable, compile-time parameters that control the styling of various
-  things by editing a single constant in the source file:
-
-  * Ratios for font-derived spacing and margins in menu items, line edits,
-    check boxes, etc.
-
-  * Separate and controllable roundrect radius for many widgets: group boxes,
-    buttons, tool buttons, etc.
-
-  * An alternate, faster code path using solid rect fills instead of
-    anti-aliased roundrect is taken when a widget's rounding is set to 0 or
-    near-0.
-
-  * Internal "sunken" shadows on some large widgets (line edit, spinbox,
-    progress bar) can be enabled or disabled.
-
-  * Internal shadow can also be enabled or disabled for checkboxes and radio
-    buttons.
-
-  * Shadows in scrollbars can be enabled or disabled.
-
-  * Tree view branch indicators can be made flush to the margin of the view
-    (Classic Mac OS style) or aligned to the text of the item.
-
-  * Item view decorations can be included in the visibly selected region or
-    not.
-
-  * Auto-raise for tool buttons in a tool bar by default can be enabled or
-    disabled.
-
-  * Use of QMenu or the Windows-style disclosure menu for combo boxes can be
-    enabled or disabled.
-
-  * Default decoration sizes based on fonts for item views can be enabled or
-    disabled (when disabled, uses the default small pixmap size.)
-
-* No use of private Qt classes or code.
-
-* No warnings when building with -Wall.
+Tested with Qt 6.12 on Linux. Requires C++11.
 
 ## License
 
-LGPL 2.1.
-
-I would prefer to give it a more permissive license, or the same license that
-the official code Qt has, which allows commercial projects to use the code
-without LGPL restrictions if they have a Qt license. However, I don't know how
-to do this, and I don't have time at the moment to figure it out. Please
-contact me or open a ticket if you can help with this. The PhantomStyle code
-originally started as a copy-and-paste of the Fusion code, but nearly none of
-the Fusion code remains at this point (just some stuff for drawing MDI window
-decorations and QDial.)
-
-## TODO
-
-* More screenshots
-* Several things haven't been fully tested (MDI windows, tick marks on sliders,
-  a few more I can't think of.)
-* Probably lots of bugs
+LGPL 2.1 (QtWidgets style, derived from PhantomStyle) and LGPL 3.0 / GPL
+(QQC2 style, derived from Qt's Fusion QML style).
 
 ```
-Phantom Style
-Copyright (C) 2019 Andrew Richards
+QtBijou (derived from Phantom Style, Copyright (C) 2019 Andrew Richards)
 
 This library is free software; you can redistribute it and/or
 modify it under the terms of the GNU Library General Public

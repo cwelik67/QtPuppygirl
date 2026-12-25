@@ -1,4 +1,4 @@
-#include "phantomstyle.h"
+#include "qtbijoustyle.h"
 #include <QAction>
 #include <QBoxLayout>
 #include <QCheckBox>
