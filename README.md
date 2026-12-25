@@ -5,7 +5,7 @@ Controls 2, with procedural paw prints, floppy dog ears, collar-and-bell
 slider handles, dog bones, scalloped trim, embroidery stitching and satin
 gradients driven by your active `QPalette`. Every motif is drawn in code
 (QPainter for QtWidgets, Canvas for Qt Quick), so there are no image assets
-to ship. This fork restyles the upstream jirai kei look into puppygirl:
+to ship. This fork restyles the [upstream](https://github.com/surfaceflinger/QtBijou) jirai kei look into puppygirl:
 paw print check marks and tab brooches, ears perched on dials and group
 boxes, a studded collar with a gold bell for sliders, and bones in
 separators and progress bars.
@@ -44,6 +44,8 @@ The flake exposes the Qt 6 style plugin, the Qt Quick Controls 2 style, and
 Home Manager modules:
 
 ```nix
+inputs.qtbijou.url = "github:cwelik67/QtBijou";
+
 # in a Home Manager configuration
 imports = [ inputs.qtbijou.homeModules.default ];
 ```
@@ -67,8 +69,8 @@ imports = [ inputs.qtbijou.homeModules.qqc2 ];
 The packages can also be built directly:
 
 ```sh
-nix build .#qtbijou
-nix build .#qtbijou-qqc2
+nix build github:cwelik67/QtBijou#qtbijou
+nix build github:cwelik67/QtBijou#qtbijou-qqc2
 ```
 
 ## Palette integration
